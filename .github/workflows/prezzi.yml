@@ -1,0 +1,39 @@
+name: Aggiorna prezzi
+
+on:
+  schedule:
+    # orari in UTC: circa 7:15 e 18:15 in Italia, dal lunedì al sabato
+    # (il sabato mattina arriva il valore delle quote di venerdì)
+    - cron: "15 6 * * 1-6"
+    - cron: "15 17 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prezzi
+  cancel-in-progress: false
+
+jobs:
+  prezzi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scarica i prezzi
+        run: python scripts/update_prices.py
+      - name: Salva prices.json se è cambiato
+        run: |
+          git config user.name "aggiorna-prezzi"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          if git diff --cached --quiet; then
+            echo "Nessun cambiamento"
+          else
+            git commit -m "Prezzi aggiornati $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push
+          fi

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Il mio patrimonio</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Patrimonio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffd84a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, preciso, come il rendiconto di una buona banca privata
+   IDEA: l'estratto conto diviso per contratto, cifra chiave in testa
+   PICTURE: fascia gialla col valore totale, barra della ripartizione, contratti come capitoli
+   COLOUR and TYPE: bianco, inchiostro #101418, giallo #ffd84a solo dietro la cifra; Manrope
+   LAYOUT: testata con azioni, fascia dei totali, ripartizione, poi un blocco per contratto */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6672,#9aa5b1);--line:light-dark(#e3e7ec,#2a313a);--card:light-dark(#f5f7f9,#171d24);--y:#ffd84a;--up:light-dark(#1f7a4d,#5fd39a);--dn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}h2{font-size:22px}h3{font-size:19px}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}.nw{white-space:nowrap}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2b59c3;outline-offset:2px}
+
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;padding-top:calc(clamp(24px,4vw,48px) + env(safe-area-inset-top,0px))}
+.foot{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important}
+.top h1{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.net{margin-top:14px;font-size:14px;color:var(--mut);min-height:24px}
+.net i{width:8px;height:8px;border-radius:50%;background:var(--up);display:inline-block;margin-right:8px;vertical-align:middle}.net.busy i{background:#d99a00;animation:pl 1s infinite alternate}
+@keyframes pl{to{opacity:.3}}
+.lnk{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;font-weight:600}.lnk:focus-visible{outline:3px solid #2b59c3}
+.pacmsg{margin-top:18px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 16px;font-size:15px}
+
+.slab{margin-top:24px;background:var(--y);color:#101418;border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 40px;align-items:center}
+.slab .k{font-size:15px;font-weight:700}
+.slab .big{font-size:clamp(38px,6vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px}
+.kp>div{border-left:1px solid rgba(16,20,24,.2);padding-left:14px}
+.kp b{display:block;font-size:20px;white-space:nowrap}.kp span{font-size:13px;font-weight:600;opacity:.78}
+.kp .up{color:#0f5a36}.kp .dn{color:#9a1c15}
+@media(max-width:980px){.slab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.sec{margin-top:clamp(32px,4vw,48px)}
+.stk{display:flex;height:18px;border-radius:9px;overflow:hidden;margin:14px 0 12px;background:var(--card)}
+.stk i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+.leg span{display:inline-flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+
+.ct{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ch{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;padding:16px 18px;background:var(--card)}
+.ch .mut{font-size:14px}
+.cv{text-align:right}.cv b{font-size:20px;display:block;white-space:nowrap}.cv span{font-size:14px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+col.c1{width:28%}col.cp{width:7%}
+.cv .sm{margin:2px 0 0;font-weight:700}.cv .sm.up{color:var(--up)}.cv .sm.dn{color:var(--dn)}
+th{font-size:13px;font-weight:600;color:var(--mut);text-align:right;padding:10px 18px 8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 18px 12px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:18px}
+.nm{all:unset;cursor:pointer;font-weight:700;display:inline-flex;gap:8px;align-items:baseline}.nm:hover{text-decoration:underline}
+.nm:focus-visible{outline:3px solid #2b59c3}
+.sm{font-size:13px;color:var(--mut);display:block;margin-left:18px}
+td .sm{margin-left:0}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;margin-top:18px}
+.empty p{max-width:520px;margin:8px auto 18px;color:var(--mut)}
+@media(max-width:760px){.stack,.stack tbody{display:block;width:100%}.stack colgroup,.stack thead{display:none}.cv{text-align:left}.stack tr{display:grid;padding:12px 18px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut);font-size:13px}.stack td:first-child{padding:0 0 6px}.stack td:first-child::before{display:none}.stack td:empty{display:none}.stack td .sm{display:inline;margin-left:6px}}
+
+.foot{margin-top:clamp(40px,5vw,64px);padding-block:24px 48px;border-top:1px solid var(--line);font-size:15px}
+.foot p{max-width:780px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+
+.ov{position:fixed;inset:0;background:rgba(10,14,18,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.ov[hidden]{display:none}
+.dlg{background:var(--bg);color:var(--ink);border-radius:18px;width:min(580px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dlg h2{margin-bottom:16px}
+.f{display:grid;gap:14px}.f label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.f input,.f select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.f [hidden]{display:none!important}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hint{font-weight:400;color:var(--mut);font-size:13px}
+.dacts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
+.dacts .del{margin-right:auto;color:var(--dn)}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pl small{display:block;color:var(--mut)}
+.pg{font-weight:800;margin:14px 0 2px}
+.err{color:var(--dn);font-size:14px;min-height:1em}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap top">
+  <div><h1>Il mio patrimonio</h1><div class="mut" id="sub">Caricamento…</div></div>
+  <div class="acts"><button id="bImp">Importa estrazione Fideuram</button><button id="bPrices">Aggiorna prezzi</button><button class="pri" id="bAdd">+ Aggiungi</button><input type="file" id="fi" accept=".xlsx,.xls" hidden></div>
+</header>
+<div class="wrap"><div class="net" id="net"></div><div class="pacmsg" id="netMsg" hidden></div><div class="pacmsg" id="pacMsg" hidden></div>
+  <section class="slab" aria-label="Riepilogo">
+    <div><div class="k">Valore totale oggi</div><div class="big" id="kTot">€ 0,00</div></div>
+    <div class="kp">
+      <div><span>Capitale investito</span><b id="kInv">–</b></div>
+      <div><span>Guadagno / perdita</span><b id="kGain">–</b><span id="kGainP"></span></div>
+      <div><span>Ultime 24 ore</span><b id="kDay">–</b><span id="kDayP"></span></div>
+      <div><span>Cedole e dividendi</span><b id="kInc">–</b></div>
+    </div>
+  </section>
+  <section class="sec" id="allocSec"><h2>Come è diviso</h2><div class="stk" id="stk"></div><div class="leg" id="leg"></div></section>
+  <section class="sec"><h2>I miei contratti</h2><div id="list"></div></section>
+  <footer class="foot">
+    <div class="mut" id="store">I tuoi investimenti sono salvati solo su questo dispositivo: non vengono mandati da nessuna parte.</div>
+    <p class="mut">I prezzi si aggiornano da soli due volte al giorno, nei giorni feriali, da fonti pubbliche e gratuite: fondi dal Financial Times (valore della quota del giorno di borsa precedente), BTP ed ETF da Borsa Italiana, cambi dalla Banca Centrale Europea. Li vedi appena apri l'app. «Ultime 24 ore» è la variazione dell'ultimo giorno di quotazione. Per un prodotto nuovo i prezzi automatici partono quando il suo codice ISIN viene aggiunto all'elenco dell'app; fino ad allora il prezzo si inserisce a mano.</p>
+    <p class="mut">Ogni mese i versamenti dei piani di accumulo (PAC) si aggiungono da soli dal giorno dell'addebito, stimando le quote con l'ultimo prezzo noto. Per i numeri esatti scarica da Fideuram l'estrazione dei prodotti in Excel e caricala con «Importa estrazione Fideuram»: quote, prezzi e capitale investito si aggiornano in un colpo. Conti correnti e fondi pensione dell'estrazione vengono saltati.</p>
+    <details><summary>Copia di sicurezza e trasferimento su un altro dispositivo</summary>
+      <p class="mut" style="margin:4px 0 6px">Salva il file e aprilo dall'altro dispositivo con «Carica copia»: ritrovi tutti i tuoi investimenti.</p>
+      <div class="row"><button id="bSave">Salva copia (file)</button><button id="bLoad">Carica copia</button><input type="file" id="fb" accept=".json,application/json" hidden><span class="mut" id="copyMsg"></span></div>
+      <p class="mut" style="margin:16px 0 6px">Oppure come testo: copialo, oppure incolla qui una copia salvata in precedenza.</p>
+      <textarea id="restore" placeholder='{"h":{…}}'></textarea>
+      <div class="row"><button id="bCopy">Copia i miei dati</button><button id="bRestore">Ripristina dal testo</button><span class="mut" id="resMsg"></span></div>
+    </details>
+  </footer>
+</div>
+<div class="ov" id="ov" hidden><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const eur=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'});
+const nf=new Intl.NumberFormat('it-IT',{maximumFractionDigits:4});
+const sg=v=>(v>0.004?'+':'')+eur.format(v);
+const pc=v=>isFinite(v)?(v>0.004?'+':'')+v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':'';
+const cls=v=>v>0.004?'up':v<-0.004?'dn':'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+const fd=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const parse=s=>{s=String(s??'').trim().replace(/[€\s]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)};
+const T={fondo:{n:'Fondi',one:'Fondo',q:'Numero di quote',c:'#2b59c3'},
+ azione:{n:'Azioni ed ETF',one:'Azione o ETF',q:'Numero di azioni',c:'#d99a00'},
+ obbl:{n:'Obbligazioni',one:'Obbligazione',q:'Valore nominale (€)',c:'#2f8f6b'},
+ prev:{n:'Previdenza',one:'Fondo pensione o polizza',q:'Quantità',c:'#7a4fb5',u1:1},
+ conto:{n:'Liquidità',one:'Conto o liquidità',q:'Quantità',c:'#4fa3c7',u1:1},
+ altro:{n:'Altro',one:'Altro',q:'Quantità',c:'#8a93a0'}};
+const k=h=>h.type==='obbl'?h.qty/100:h.qty;
+const val=h=>k(h)*(h.price||0), cost=h=>k(h)*(h.buy||0);
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const lastDue=(day,d=new Date())=>ym(new Date(d.getFullYear(),d.getMonth()-(d.getDate()>=day?0:1),1));
+const nextM=s=>{const[y,m]=s.split('-').map(Number);return ym(new Date(y,m,1))};
+const newId=()=>'h_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const gkey=h=>h.ctr||h.grp||'';
+
+let H={},HIST={},mode='local';
+const LS='patrimonio.v1';
+const lsLoad=()=>{try{const o=JSON.parse(localStorage.getItem(LS)||'{}');H=o.h||{};HIST=o.hist||{}}catch(e){}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({h:H,hist:HIST}))}catch(e){note('Non riesco a salvare su questo dispositivo: lo spazio del browser potrebbe essere pieno.')}};
+const note=m=>{$('#store').textContent=m};
+// chiede al browser di non cancellare i dati dell'app quando serve spazio
+try{navigator.storage?.persist?.()}catch(e){}
+
+async function saveH(h){h=JSON.parse(JSON.stringify(h));H[h.id]=h;render();lsSave()}
+async function delH(id){delete H[id];render();lsSave()}
+async function snap(d){d=typeof d==='string'?d:today();const hs=Object.values(H);
+  const o={date:d,total:hs.reduce((a,h)=>a+val(h),0),invested:hs.reduce((a,h)=>a+cost(h),0)};HIST[d]=o;lsSave()}
+
+function totals(hs){let tot=0,inv=0,inc=0,day=0,base=0;
+  for(const h of hs){tot+=val(h);inv+=cost(h);inc+=h.inc||0;if(h.prev!=null&&isFinite(h.prev)){day+=k(h)*(h.price-h.prev);base+=k(h)*h.prev}}
+  return{tot,inv,inc,day,base,gain:tot-inv+inc}}
+function groups(){const g={};for(const h of Object.values(H)){const key=gkey(h);(g[key]=g[key]||{key,hs:[]}).hs.push(h)}
+  return Object.values(g).map(x=>{const f=x.hs.find(h=>h.grp)||x.hs[0];const ds=x.hs.map(h=>h.since).filter(Boolean).sort();
+    return{...x,name:x.key?(f.grp||'Contratto '+f.ctr):'Altri investimenti',ctr:f.ctr||'',since:ds[0]||'',t:totals(x.hs)}}).sort((a,b)=>(!a.key)-(!b.key)||b.t.tot-a.t.tot)}
+
+function render(){
+  const hs=Object.values(H),t=totals(hs);
+  $('#kTot').textContent=eur.format(t.tot);
+  $('#kInv').textContent=hs.length?eur.format(t.inv):'–';
+  const g=$('#kGain');g.textContent=hs.length?sg(t.gain):'–';g.className=cls(t.gain);
+  $('#kGainP').textContent=t.inv?pc(t.gain/t.inv*100):'';
+  const d=$('#kDay');d.textContent=t.base?sg(t.day):'–';d.className=cls(t.day);
+  $('#kDayP').textContent=t.base?pc(t.day/t.base*100):'';
+  $('#kInc').textContent=t.inc?eur.format(t.inc):'–';
+  const dates=hs.map(h=>h.date).filter(Boolean).sort();
+  netLine();
+  $('#sub').textContent=mode==='loading'?'Caricamento…':hs.length?(hs.length+(hs.length>1?' investimenti':' investimento')+(dates.length?' · prezzi al '+fd(dates[dates.length-1]):'')):'Nessun investimento ancora inserito';
+  // ripartizione
+  const by={};for(const h of hs)by[h.type]=(by[h.type]||0)+val(h);
+  const ks=Object.keys(T).filter(x=>by[x]>0).sort((a,b)=>by[b]-by[a]);
+  $('#allocSec').hidden=!ks.length;
+  $('#stk').innerHTML=ks.map(x=>`<i style="width:${(by[x]/t.tot*100).toFixed(2)}%;background:${T[x].c}" title="${esc(T[x].n)}"></i>`).join('');
+  $('#leg').innerHTML=ks.map(x=>`<span><i class="dot" style="background:${T[x].c}"></i>${esc(T[x].n)} <b>${(by[x]/t.tot*100).toLocaleString('it-IT',{maximumFractionDigits:1})}%</b><span class="mut nw">${esc(eur.format(by[x]))}</span></span>`).join('');
+  // contratti
+  if(!hs.length){$('#list').innerHTML=mode==='loading'?'':`<div class="empty"><h2>Inizia dal tuo primo investimento</h2><p>Il modo più veloce: scarica da Fideuram l'estrazione dei prodotti in Excel e caricala qui. Oppure aggiungi gli investimenti uno alla volta.</p><div class="row" style="justify-content:center"><button class="pri" data-imp>Importa estrazione Fideuram</button><button data-add>+ Aggiungi a mano</button></div></div>`;return}
+  $('#list').innerHTML=groups().map(gr=>{const n=gr.hs.length;
+    return `<section class="ct"><div class="ch"><div><h3>${esc(gr.name)}</h3><span class="mut">${[gr.ctr?'Contratto '+esc(gr.ctr):'',gr.since?'dal '+fd(gr.since):'',n+(n>1?' prodotti':' prodotto')].filter(Boolean).join(' · ')}</span></div>
+    <div class="cv"><b>${esc(eur.format(gr.t.tot))}</b><span class="${cls(gr.t.gain)}">${esc(sg(gr.t.gain))}${gr.t.inv?' ('+esc(pc(gr.t.gain/gr.t.inv*100))+')':''}</span>${gr.t.base?`<span class="sm ${cls(gr.t.day)}">24 ore: ${esc(sg(gr.t.day))}</span>`:''}</div></div>
+    <table class="stack"><colgroup><col class="c1"><col><col><col><col><col><col class="cp"></colgroup><thead><tr><th>Investimento</th><th>Dal</th><th>Investito</th><th>Valore attuale</th><th>Ultime 24 ore</th><th>Guadagno / perdita</th><th>Peso</th></tr></thead><tbody>${gr.hs.sort((a,b)=>val(b)-val(a)).map(h=>{
+      const v=val(h),c=cost(h),gn=v-c+(h.inc||0),u1=T[h.type]?.u1,dv=h.prev!=null&&isFinite(h.prev)?k(h)*(h.price-h.prev):null,db0=dv!=null?k(h)*h.prev:0;
+      const det=u1?'':(h.type==='obbl'?eur.format(h.qty)+' nominali a '+nf.format(h.price)+'%':nf.format(h.qty)+(h.type==='fondo'?' quote':' azioni')+' a '+eur.format(h.price));
+      return `<tr><td><button class="nm" data-e="${esc(h.id)}"><i class="dot" style="background:${T[h.type]?.c||'#888'}"></i>${esc(h.name)}</button><span class="sm">${esc(det)}${h.pac?.amt?' · PAC '+esc(eur.format(h.pac.amt))+' al mese':''}</span></td>
+      <td>${h.since?fd(h.since):'<span class="mut">–</span>'}</td><td>${esc(eur.format(c))}</td><td><b>${esc(eur.format(v))}</b></td>
+      <td class="${dv!=null?cls(dv):''}">${dv!=null?`${esc(sg(dv))}<span class="sm">${db0?esc(pc(dv/db0*100)):''}</span>`:'<span class="mut">–</span>'}</td>
+      <td class="${cls(gn)}"><b>${esc(sg(gn))}</b><span class="sm">${c?esc(pc(gn/c*100)):''}</span></td><td>${t.tot?(v/t.tot*100).toLocaleString('it-IT',{maximumFractionDigits:1})+'%':''}</td></tr>`}).join('')}</tbody></table></section>`}).join('');
+}
+
+// finestre
+const ov=$('#ov'),dlg=$('#dlg');
+const close=()=>{ov.hidden=true;dlg.innerHTML=''};
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+const fmt=x=>x!=null&&isFinite(x)?esc(String(x).replace('.',',')):'';
+
+function edit(id){
+  const h=id?H[id]:{type:'fondo',date:today()};
+  const gl=[...new Set(Object.values(H).map(x=>x.grp).filter(Boolean))];
+  dlg.innerHTML=`<h2>${id?'Modifica investimento':'Nuovo investimento'}</h2><form class="f" id="fm">
+  <div class="two"><label>Tipo<select name="type">${Object.entries(T).map(([v,o])=>`<option value="${v}"${h.type===v?' selected':''}>${o.one}</option>`).join('')}</select></label>
+  <label>Contratto <span class="hint">per raggrupparli</span><input name="grp" list="gl" value="${esc(h.grp||'')}" placeholder="es. Fonditalia"><datalist id="gl">${gl.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label></div>
+  <label>Nome<input name="name" required value="${esc(h.name||'')}" placeholder="es. Fonditalia Euro Bond"></label>
+  <div class="two"><label>Codice ISIN <span class="hint">facoltativo</span><input name="isin" value="${esc(h.isin||'')}" placeholder="es. LU0000000000" autocapitalize="characters"></label>
+  <label>Data di inizio<input name="since" type="date" value="${esc(h.since||'')}"></label></div>
+  <div class="two"><label><span id="lq"></span><input name="qty" inputmode="decimal" required value="${fmt(h.qty)}"></label>
+  <label><span id="lb"></span><input name="buy" inputmode="decimal" required value="${fmt(h.buy)}"></label></div>
+  <div class="two"><label><span id="lp"></span><input name="price" inputmode="decimal" required value="${fmt(h.price)}"></label>
+  <label>Data del prezzo<input name="date" type="date" value="${esc(h.date||today())}"></label></div>
+  <label>Cedole o dividendi già incassati (€) <span class="hint">facoltativo, si sommano al guadagno</span><input name="inc" inputmode="decimal" value="${h.inc?fmt(h.inc):''}"></label>
+  <div class="two" id="pacRow"><label>Versamento mensile (PAC) in € <span class="hint">facoltativo</span><input name="pamt" inputmode="decimal" placeholder="es. 100" value="${h.pac?.amt?fmt(h.pac.amt):''}"></label><label>Giorno dell'addebito<input name="pday" type="number" min="1" max="28" inputmode="numeric" value="${esc(h.pac?.day||5)}"></label></div>
+  <div class="err" id="er"></div>
+  <div class="dacts">${id?'<button type="button" class="del" id="bDel">Elimina</button>':''}<button type="button" id="bX">Annulla</button><button class="pri">Salva</button></div></form>`;
+  ov.hidden=false;
+  const fm=$('#fm'),lab=()=>{const v=fm.type.value,o=T[v];$('#lq').textContent=o.q;
+    $('#lp').textContent=o.u1?'Valore attuale (€)':v==='obbl'?'Prezzo attuale (% del nominale)':'Prezzo attuale (€)';
+    $('#lb').textContent=o.u1?'Capitale versato (€)':v==='obbl'?'Prezzo medio di acquisto (%)':'Prezzo medio di acquisto (€)';
+    fm.qty.closest('label').hidden=!!o.u1;if(o.u1)fm.qty.value='1';$('#pacRow').hidden=v==='obbl'||v==='conto'};
+  lab();fm.type.addEventListener('change',lab);fm.name.focus();
+  $('#bX').onclick=close;
+  if(id){const b=$('#bDel');b.onclick=()=>{if(b.dataset.ok){delH(id).then(snap);close()}else{b.dataset.ok=1;b.textContent='Conferma eliminazione'}}}
+  fm.onsubmit=e=>{e.preventDefault();
+    const n={qty:parse(fm.qty.value),buy:parse(fm.buy.value),price:parse(fm.price.value),inc:parse(fm.inc.value)||0};
+    if(!fm.name.value.trim()||![n.qty,n.buy,n.price].every(isFinite)){$('#er').textContent='Controlla nome, quantità e prezzi: servono numeri, ad esempio 1.250,50';return}
+    const nh={...h,id:h.id||newId(),type:fm.type.value,name:fm.name.value.trim(),isin:fm.isin.value.trim().toUpperCase(),...n,date:fm.date.value||today(),since:fm.since.value||''};
+    const gv=fm.grp.value.trim();
+    if(gv!==(h.grp||'')){const m=Object.values(H).find(x=>x.grp===gv&&x.id!==h.id);nh.grp=gv;nh.ctr=m?.ctr||'';if(!nh.since&&m?.since)nh.since=m.since}
+    for(const f of['grp','ctr','since'])if(!nh[f])delete nh[f];
+    if(id&&h.price!==n.price&&h.date!==nh.date)nh.prev=h.price;
+    if(nh.prev===undefined)delete nh.prev;
+    const pa=parse(fm.pamt.value),pd=Math.min(28,Math.max(1,parseInt(fm.pday.value)||5));
+    if(pa>0&&nh.type!=='obbl'&&nh.type!=='conto')nh.pac={amt:pa,day:pd,last:h.pac?.last&&h.pac.day===pd?h.pac.last:lastDue(pd)};else delete nh.pac;
+    saveH(nh).then(snap);close()};
+}
+
+function prices(){
+  const gs=groups();
+  if(!gs.length){edit();return}
+  dlg.innerHTML=`<h2>Aggiorna prezzi</h2><p class="mut" style="margin:-6px 0 12px">Scrivi i prezzi di oggi che vedi nell'app Fideuram. Quelli invariati lasciali così.</p>
+  <form class="f" id="pf"><label>Data<input name="date" type="date" value="${today()}"></label><div>${gs.map(gr=>`<div class="pg">${esc(gr.name)}</div>`+gr.hs.map(h=>`<div class="pl"><div><b>${esc(h.name)}</b><small>${T[h.type]?.u1?'valore':'ultimo prezzo'} ${esc(nf.format(h.price))}${h.type==='obbl'?'%':''}${h.date?' del '+fd(h.date):''}</small></div><input data-id="${esc(h.id)}" inputmode="decimal" aria-label="Prezzo di ${esc(h.name)}" value="${fmt(h.price)}"></div>`).join('')).join('')}</div>
+  <div class="dacts"><button type="button" id="bX">Annulla</button><button class="pri">Salva prezzi</button></div></form>`;
+  ov.hidden=false;$('#bX').onclick=close;
+  const pf=$('#pf');pf.querySelector('input[data-id]')?.focus();
+  pf.onsubmit=async e=>{e.preventDefault();const d=pf.date.value||today();const jobs=[];
+    for(const i of pf.querySelectorAll('input[data-id]')){const h=H[i.dataset.id],p=parse(i.value);if(!h||!isFinite(p))continue;
+      if(p!==h.price||h.date!==d){const nh={...h,price:p,date:d};if(h.date!==d)nh.prev=h.price;jobs.push(saveH(nh))}}
+    close();await Promise.all(jobs);snap(d)};
+}
+
+// Prezzi da internet: il file prices.json viene aggiornato due volte al giorno
+// da uno script gratuito (GitHub Actions) che legge FT, Borsa Italiana e BCE.
+let refreshing=false,PX=null;
+function netLine(){const el=$('#net');if(!el)return;
+  el.className='net'+(refreshing?' busy':'');
+  if(refreshing){el.innerHTML='<i></i>Aggiorno i prezzi…';return}
+  if(!Object.keys(H).length){el.innerHTML='';return}
+  const u=PX&&PX.updated?new Date(PX.updated):null;
+  el.innerHTML=(u&&!isNaN(u)?`<i></i>Prezzi aggiornati ${esc(u.toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))} · Financial Times, Borsa Italiana, BCE · `:'Prezzi inseriti a mano o dall\'estrazione · ')+'<button class="lnk" data-man>inserisci a mano</button>'}
+function netMsg(t){const b=$('#netMsg');b.textContent=t;b.hidden=!t}
+async function refreshNet(manual){
+  if(refreshing)return;refreshing=true;netLine();
+  try{const r=await fetch('prices.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;PX=await r.json()}
+  catch(e){refreshing=false;render();if(manual)netMsg('Non riesco a leggere i prezzi: controlla la connessione. Puoi sempre inserirli a mano.');return}
+  const P=PX.prices||{},R=(PX.fx&&PX.fx.rates)||{},jobs=[],miss=[];
+  for(const h of Object.values(H)){if(T[h.type]?.u1)continue;const q=h.isin&&P[h.isin];
+    if(!q||!(q.price>0)){if(h.isin)miss.push(h.name);continue}
+    let p=q.price,chg=q.chg;if(q.cur&&q.cur!=='EUR'){const f=R[q.cur];if(!(f>0)){miss.push(h.name);continue}p/=f;if(chg!=null)chg/=f}
+    const date=q.date||today();
+    // salta se il prezzo online è più vecchio di quello già inserito (a mano o da un'estrazione più recente)
+    if(h.date&&date<h.date)continue;
+    if(Math.abs(p-h.price)<1e-9&&date===h.date&&h.upd)continue;
+    const nh={...h,price:p,date,upd:Date.parse(q.ok||PX.updated)||Date.now(),cur:q.cur||'EUR'};
+    if(chg!=null&&isFinite(chg))nh.prev=p-chg;else if(h.date!==date)nh.prev=h.price;
+    jobs.push(saveH(nh))}
+  await Promise.all(jobs);if(jobs.length)await snap();refreshing=false;render();
+  netMsg(miss.length?'Prezzo automatico non disponibile per: '+miss.join(', ')+'. Per questi resta l\'ultimo prezzo noto; inseriscilo a mano o chiedi di aggiungere il codice ISIN all\'elenco dei prezzi automatici.':'')}
+
+// PAC: versamenti mensili aggiunti da soli
+let pacDone=false;
+function pacAdd(h,n){const x={...h},a=h.pac.amt;
+  for(let i=0;i<n;i++){if(T[x.type]?.u1){x.price+=a;x.buy+=a;if(x.prev!=null)x.prev+=a}
+    else if(x.price>0){const q=Math.round(a/x.price*1000)/1000;x.buy=(x.buy*x.qty+a)/(x.qty+q);x.qty=Math.round((x.qty+q)*1000)/1000}}
+  return x}
+async function runPac(){if(pacDone)return;pacDone=true;const done=[];
+  for(const h of Object.values(H)){if(!(h.pac&&h.pac.amt>0))continue;const tg=lastDue(h.pac.day);let m=h.pac.last||tg,n=0;while(m<tg&&n<36){m=nextM(m);n++}
+    if(!n)continue;const nh=pacAdd(h,n);nh.pac={...h.pac,last:tg};done.push([h.name,n*h.pac.amt,n]);await saveH(nh)}
+  if(done.length){await snap();const b=$('#pacMsg');b.textContent='Aggiunti in automatico i versamenti mensili: '+done.map(([nm,a,n])=>nm+' '+eur.format(a)+(n>1?' ('+n+' mesi)':'')).join(', ')+'. Le quote sono stimate con l\'ultimo prezzo noto: importa l\'estrazione Fideuram per avere i numeri esatti.';b.hidden=false}}
+
+// Import dell'estrazione Excel Fideuram
+let xp;
+const loadX=()=>xp||(xp=new Promise((ok,ko)=>{if(window.XLSX)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>{xp=null;ko()};document.head.appendChild(s)}));
+const num=c=>typeof c==='number'?c:parse(String(c??'').replace(/[^\d,.\-]/g,''));
+const secType=s=>{s=s.toLowerCase();return /previd|assicur|polizz/.test(s)?'prev':/fond|sicav|gestion/.test(s)?'fondo':/titol|azion|obblig|etf/.test(s)?'titoli':/cont|liquid/.test(s)?'conto':'altro'};
+const nice=s=>{s=s.trim();return s===s.toUpperCase()?s.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()).replace(/\bPimco\b/,'PIMCO').replace(/\bJpmorgan\b/,'JPMorgan'):s};
+const dIso=c=>{if(c instanceof Date)return iso(c);const m=String(c??'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
+function readFid(rows){
+  const hi=rows.findIndex(r=>r&&r.some(c=>/^categoria/i.test(String(c??'').trim())));if(hi<0)return[];
+  const hd=rows[hi].map(c=>String(c??'').trim().toLowerCase()),col=f=>hd.findIndex(f);
+  const cN=col(c=>c.startsWith('categoria')),cC=col(c=>c.startsWith('numero contratto')),cI=col(c=>c.startsWith('intestatari')),cD=col(c=>c.startsWith('data di sottoscrizione')),cQ=col(c=>c.startsWith('quantit')),cP=col(c=>c==='prezzo'),cX=col(c=>c==='cambio'),cB=col(c=>c.startsWith('prezzo medio')),cY=col(c=>c.startsWith('cambio di carico')),cV=col(c=>c.startsWith('controvalore'));
+  if([cN,cI,cQ,cP,cB,cV].some(x=>x<0))return[];
+  let sec='altro',gr={};const out=[];
+  for(let i=hi+1;i<rows.length;i++){const r=rows[i]||[];const nm=String(r[cN]??'').trim(),s2=String(r[cN+1]??'').trim();
+    if(/^note/i.test(nm))break;
+    if(!nm){if(s2&&!/totale/i.test(s2))sec=secType(s2);continue}
+    if(/^totale/i.test(nm))continue;
+    const isin=String(r[cI]??'').trim().toUpperCase(),v=num(r[cV]);
+    if(/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(isin)){
+      let type=sec,q=num(r[cQ]),p=num(r[cP]),b=num(r[cB]);const x=num(r[cX]),y=num(r[cY]);
+      if(type==='titoli')type=/\b(BTP|BOT|CCT|CTZ|BOND|OBBL)/i.test(nm)||(isin.startsWith('IT')&&q>=1000&&p<150)?'obbl':'azione';
+      if(T[type].u1||!(q>0)){type=T[type].u1?type:'altro';q=1;p=v;b=NaN}
+      else{if(x>0&&x!==1&&type!=='obbl'&&v>0)p=v/q;if(y>0&&y!==1)b=b/y}
+      const ps=String(r[cP]??''),cur=/\$/.test(ps)?'USD':/£/.test(ps)?'GBP':/CHF/.test(ps)?'CHF':'EUR';
+      if(!T[type].u1&&isFinite(p))out.push({key:isin,isin,name:nm,type,qty:q,price:p,buy:b,cur,grp:gr.grp||'',ctr:gr.ctr||'',since:gr.since||''});
+    }else gr={grp:nice(nm),ctr:cC>=0?String(r[cC]??'').trim():'',since:cD>=0?dIso(r[cD]):''};
+  }
+  return out}
+const keyOf=h=>h.key||h.isin||(h.type+':'+h.name);
+const fi=$('#fi');
+const msgDlg=(t,m)=>{dlg.innerHTML=`<h2>${esc(t)}</h2><p>${esc(m)}</p><div class="dacts"><button class="pri" id="bX">Ok</button></div>`;ov.hidden=false;$('#bX').onclick=close};
+fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;let its=null;
+  try{await loadX();const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});its=readFid(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:null}))}catch(e){}
+  if(!its||!its.length){msgDlg('File non riconosciuto','Serve l\'estrazione Excel dei prodotti scaricata da Fideuram: la tabella «Il mio patrimonio» con ISIN, quantità e prezzi.');return}
+  impDlg(its)};
+function impDlg(its){
+  const by={};for(const h of Object.values(H))by[keyOf(h)]=h;
+  const seen=new Set(its.map(i=>i.key)),rows=its.map(it=>({it,ex:by[it.key]}));
+  const gone=Object.values(H).filter(h=>!seen.has(keyOf(h))),nw=rows.filter(r=>!r.ex).length;
+  dlg.innerHTML=`<h2>Importa estrazione</h2><p class="mut" style="margin:-6px 0 12px">${rows.length} prodotti trovati: ${rows.length-nw} da aggiornare, ${nw} nuovi.${gone.length?' Quelli che non sono nel file puoi toglierli qui sotto.':''}</p>
+  <form class="f" id="imf"><label>Data dei prezzi<input name="date" type="date" value="${today()}"></label><div>${rows.map(({it,ex})=>`<div class="pl"><div><b>${esc(ex?ex.name:it.name)}</b><small>${ex?'Aggiornato · prima '+esc(eur.format(val(ex))):'Nuovo · '+esc(T[it.type].one)}</small></div><span class="nw" style="text-align:right;font-weight:700">${esc(eur.format(val(it)))}</span></div>`).join('')}
+  ${gone.map(h=>`<div class="pl"><div><b>${esc(h.name)}</b><small>Non è nel file · ${esc(eur.format(val(h)))}</small></div><span style="text-align:right">Togli <input type="checkbox" data-g="${esc(h.id)}" checked style="width:22px;min-height:22px;vertical-align:middle"></span></div>`).join('')}</div>
+  <div class="dacts"><button type="button" id="bX">Annulla</button><button class="pri">Importa</button></div></form>`;
+  ov.hidden=false;$('#bX').onclick=close;const fm=$('#imf');
+  fm.onsubmit=async e=>{e.preventDefault();const d=fm.date.value||today(),[y,m,dd]=d.split('-').map(Number),dt=new Date(y,m-1,dd),jobs=[];
+    for(const{it,ex}of rows){const b=isFinite(it.buy)?it.buy:ex?ex.buy:it.price;
+      if(ex){const same=ex.ctr&&ex.ctr===it.ctr;const nh={...ex,qty:it.qty,price:it.price,buy:b,date:d,key:it.key,cur:it.cur,isin:it.isin||ex.isin||'',ctr:it.ctr||ex.ctr||'',grp:same&&ex.grp?ex.grp:(it.grp||ex.grp||''),since:ex.since||it.since||''};
+        if(ex.date!==d)nh.prev=ex.price;if(nh.pac)nh.pac={...nh.pac,last:lastDue(nh.pac.day,dt)};jobs.push(saveH(nh))}
+      else{const gm=Object.values(H).find(x=>x.ctr&&x.ctr===it.ctr);jobs.push(saveH({id:newId(),type:it.type,name:it.name,isin:it.isin,key:it.key,qty:it.qty,buy:b,price:it.price,cur:it.cur,inc:0,date:d,grp:gm?.grp||it.grp,ctr:it.ctr,since:it.since}))}}
+    for(const c of fm.querySelectorAll('[data-g]'))if(c.checked)jobs.push(delH(c.dataset.g));
+    close();await Promise.all(jobs);await snap(d);$('#pacMsg').hidden=true}}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-e],[data-add],[data-imp],[data-man]');if(!t)return;
+  if(t.dataset.e)edit(t.dataset.e);else if(t.dataset.add!=null)edit();else if(t.dataset.man!=null)prices();else fi.click()});
+$('#bImp').onclick=()=>fi.click();$('#bAdd').onclick=()=>edit();$('#bPrices').onclick=()=>refreshNet(true);
+$('#bCopy').onclick=async()=>{const s=JSON.stringify({h:H,hist:HIST});try{await navigator.clipboard.writeText(s);$('#resMsg').textContent='Copiato. Incollalo in una nota o in una mail a te stesso.'}catch(e){$('#restore').value=s;$('#resMsg').textContent='Copia il testo qui sopra.'}};
+function restoreObj(o){const hs=Object.values(o&&o.h||{}).filter(h=>h&&typeof h.id==='string'&&T[h.type]);if(!hs.length)throw 0;
+  for(const h of hs)H[h.id]=JSON.parse(JSON.stringify(h));
+  for(const p of Object.values(o.hist||{})){if(p&&p.date)HIST[p.date]=p}
+  lsSave();render();refreshNet(false);return hs.length}
+$('#bRestore').onclick=()=>{try{const n=restoreObj(JSON.parse($('#restore').value));$('#resMsg').textContent='Ripristinati '+n+' investimenti.'}catch(e){$('#resMsg').textContent='Il testo incollato non è una copia valida.'}};
+$('#bSave').onclick=()=>{const b=new Blob([JSON.stringify({h:H,hist:HIST},null,1)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='patrimonio-copia-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('#copyMsg').textContent='File salvato nei download.'};
+const fb=$('#fb');$('#bLoad').onclick=()=>fb.click();
+fb.onchange=async()=>{const f=fb.files[0];fb.value='';if(!f)return;try{const n=restoreObj(JSON.parse(await f.text()));$('#copyMsg').textContent='Caricati '+n+' investimenti.'}catch(e){$('#copyMsg').textContent='Questo file non è una copia valida dell\'app.'}};
+
+// avvio
+lsLoad();render();runPac().then(()=>refreshNet(false));
+// quando riapri l'app dal telefono rilegge i prezzi
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshNet(false)});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Dati personali: non vanno mai pubblicati
+privato/
+*.xlsx
+*.xls
+patrimonio-copia-*.json
+__pycache__/
+.claude/

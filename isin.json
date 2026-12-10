@@ -1,0 +1,15 @@
+[
+ {"isin": "IE00B84J9L26", "src": "ft"},
+ {"isin": "IE00B3QDMK77", "src": "ft"},
+ {"isin": "LU0210534227", "src": "ft"},
+ {"isin": "LU1883839554", "src": "ft"},
+ {"isin": "LU1811051603", "src": "ft"},
+ {"isin": "LU0058496679", "src": "ft"},
+ {"isin": "LU0058495788", "src": "ft"},
+ {"isin": "LU0109666981", "src": "ft"},
+ {"isin": "LU0058495945", "src": "ft"},
+ {"isin": "LU0772969993", "src": "ft", "cur": "USD"},
+ {"isin": "IT0005415291", "src": "btp"},
+ {"isin": "IE00BK5BR626", "src": "etf"},
+ {"isin": "IE00B4L5YC18", "src": "etf"}
+]
